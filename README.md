@@ -31,6 +31,11 @@ The project also has `up`, `down`, `left`, and `right` actions mapped to the key
 7. Run the project, open **Minigame Collection**, and select your game to test it. See the checklist below before submitting.
 8. Commit and push your changes to your branch. Create a pull request targeting `dev`, unless you have been told to use a different branch.
 
+### Assets
+Keep all assets used by your minigame in your minigame's folder, including its icon, images, sounds, and models. The combined size of those assets must be no more than 5 MB.
+
+Some older minigames may not follow these rules. Follow them for new contributions.
+
 ### A Simple Minigame
 This example wins when the player clicks and loses if time runs out. Attach it to a `Minigame` root node, then create a `MinigameInfo` resource for the scene as described above.
 
@@ -48,6 +53,7 @@ func run() -> void:
 ```
 
 ### Testing Checklist
+* All of your game's assets are in its folder and are no more than 5 MB combined.
 * Your game appears in the collection with the right name and icon.
 * You can play and win using only the mouse.
 * Losing and letting the timer run out both work, and the game moves on afterward.
