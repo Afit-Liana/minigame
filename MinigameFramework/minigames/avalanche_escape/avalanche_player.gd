@@ -22,10 +22,10 @@ func disable_input() -> void:
 func _physics_process(delta: float) -> void:
 	var dir: float = 0.0
 	if input_enabled:
-		if Input.is_action_pressed("left"):
-			dir -= 1.0
-		if Input.is_action_pressed("right"):
-			dir += 1.0
+		var target_x: float = get_viewport().get_mouse_position().x
+		var distance: float = target_x - global_position.x
+		if absf(distance) > 8.0:
+			dir = signf(distance)
 		if dir != 0.0:
 			velocity.x = move_toward(velocity.x, dir * max_speed, acceleration * delta)
 		else:

@@ -40,6 +40,7 @@ var current_minigame_node: Minigame
 var instruction_timer: Timer
 var transition_timer: Timer
 var fade_timer: Timer
+var transition_background: Node
 
 var _minigame_idx: int = 0:
 	set(new_value):
@@ -66,6 +67,7 @@ var _fade_curve: Curve = preload("res://resources/curves/fade_curve.tres")
 @onready var transition_modulate: CanvasModulate = $TransitionLayer/CanvasModulate
 
 func _ready():
+	minigame_completed.connect(_on_minigame_completed)
 	instruction_timer = Timer.new()
 	instruction_timer.one_shot = true
 	instruction_timer.timeout.connect(_on_instruction_timer_timeout)
@@ -97,7 +99,6 @@ func _process(_delta):
 ## Initializes the minigame manager with the data from the minigame group
 func start(minigame_data: MinigameGroupData, endless: bool = false):
 	data = minigame_data
-	minigame_completed.connect(_on_minigame_completed)
 	
 	## Initialize values
 	current_minigame_node = null
@@ -111,9 +112,14 @@ func start(minigame_data: MinigameGroupData, endless: bool = false):
 	_minigame_idx = 0
 	
 	## Set the background
+	if is_instance_valid(transition_background):
+		transition_background.queue_free()
+		transition_background = null
 	if data.transition_background:
-		transition_layer.add_child(data.transition_background.instantiate())
+		transition_background = data.transition_background.instantiate()
+		transition_layer.add_child(transition_background)
 	minigame_ui_layer.visible = false
+	transition_layer.visible = true
 	
 	## Randomize the order of the minigames
 	data.minigames.shuffle()
@@ -132,6 +138,7 @@ func start_minigame() -> void:
 		minigame_scene = data.minigames[_minigame_idx]
 	_minigame_idx += 1
 	current_minigame_node = minigame_scene.instantiate()
+	minigame_layer.visible = true
 	minigame_layer.add_child(current_minigame_node)
 	
 	minigame_ui_layer.visible = true

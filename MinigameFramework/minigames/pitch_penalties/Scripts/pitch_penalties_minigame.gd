@@ -8,15 +8,14 @@ var goal_made:bool = false
 
 func _process(_delta) -> void:
 	if ball.shot == false:
-		if Input.is_action_pressed("primary") and arrow.turning:
+		if Input.is_action_just_pressed("primary"):
+			if arrow.turning:
 				arrow.turning = false
 				arrow.growing = true
-				pass
-				
-		if Input.is_action_pressed("secondary") and arrow.growing:
+			elif arrow.growing:
 				arrow.growing = false
 				var ball_direction = Vector2.from_angle(arrow.rotation).normalized()
-				ball.velocity = ball_direction*ball.SPEED*(arrow.scale.length() - 0.05)*20
+				ball.velocity = ball_direction * ball.SPEED * (arrow.scale.length() - 0.05) * 20
 				ball.shot = true
 				
 	if (ball.position.x > (355 + 100*(1-difficulty)) 
