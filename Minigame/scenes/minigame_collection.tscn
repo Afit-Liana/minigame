@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dkh3om2hous85"]
+[gd_scene format=3 uid="uid://dkh3om2hous85"]
 
 [ext_resource type="Script" uid="uid://bn3sg7wides1s" path="res://scripts/minigame_collection.gd" id="1_n5n1k"]
 [ext_resource type="PackedScene" uid="uid://cdv476t22idne" path="res://scenes/transition_backgrounds/example_transition.tscn" id="2_u7r6c"]
@@ -12,31 +12,31 @@ border_width_bottom = 2
 border_color = Color(0.12549, 0.12549, 0.12549, 1)
 
 [sub_resource type="StyleBoxFlat" id="ButtonStyle"]
+content_margin_left = 12.0
+content_margin_right = 12.0
 bg_color = Color(0.752941, 0.752941, 0.752941, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.3, 0.3, 0.3, 1)
-content_margin_left = 12.0
-content_margin_right = 12.0
 
 [sub_resource type="StyleBoxFlat" id="ListStyle"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.45, 0.45, 0.45, 1)
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxFlat" id="SelectedStyle"]
 bg_color = Color(0, 0, 0.501961, 1)
 
-[node name="MinigameCollection" type="Control"]
+[node name="MinigameCollection" type="Control" unique_id=365324129]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -46,7 +46,7 @@ grow_vertical = 2
 script = ExtResource("1_n5n1k")
 transition_background = ExtResource("2_u7r6c")
 
-[node name="Desktop" type="ColorRect" parent="."]
+[node name="Desktop" type="ColorRect" parent="." unique_id=433315937]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,7 +56,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0.501961, 0.501961, 1)
 
-[node name="Shadow" type="ColorRect" parent="."]
+[node name="Shadow" type="ColorRect" parent="." unique_id=651143567]
 layout_mode = 0
 offset_left = 88.0
 offset_top = 47.0
@@ -65,7 +65,7 @@ offset_bottom = 653.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0.3)
 
-[node name="Window" type="Panel" parent="."]
+[node name="Window" type="Panel" parent="." unique_id=10867401]
 layout_mode = 0
 offset_left = 80.0
 offset_top = 39.0
@@ -74,16 +74,15 @@ offset_bottom = 645.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("WindowStyle")
 
-[node name="Highlight" type="ColorRect" parent="."]
+[node name="Highlight" type="ColorRect" parent="." unique_id=1905114437]
 layout_mode = 0
 offset_left = 82.0
 offset_top = 41.0
 offset_right = 1198.0
 offset_bottom = 43.0
 mouse_filter = 2
-color = Color(1, 1, 1, 1)
 
-[node name="TitleBar" type="ColorRect" parent="."]
+[node name="TitleBar" type="ColorRect" parent="." unique_id=256719839]
 layout_mode = 0
 offset_left = 86.0
 offset_top = 45.0
@@ -92,7 +91,7 @@ offset_bottom = 79.0
 mouse_filter = 2
 color = Color(0, 0, 0.501961, 1)
 
-[node name="Title" type="Label" parent="TitleBar"]
+[node name="Title" type="Label" parent="TitleBar" unique_id=1532045706]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -105,7 +104,7 @@ theme_override_font_sizes/font_size = 16
 text = "Minigame Collection"
 vertical_alignment = 1
 
-[node name="Description" type="Label" parent="."]
+[node name="Description" type="Label" parent="." unique_id=200067200]
 layout_mode = 0
 offset_left = 105.0
 offset_top = 98.0
@@ -115,33 +114,33 @@ theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
 theme_override_font_sizes/font_size = 16
 text = "Select a disk to play a minigame."
 
-[node name="MenuButton" type="Button" parent="."]
+[node name="MenuButton" type="Button" parent="." unique_id=416002707]
 layout_mode = 0
 offset_left = 841.0
 offset_top = 90.0
 offset_right = 996.0
 offset_bottom = 130.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("ButtonStyle")
 text = "Back to Menu"
 
-[node name="PlayAllButton" type="Button" parent="."]
+[node name="PlayAllButton" type="Button" parent="." unique_id=476017922]
 layout_mode = 0
 offset_left = 1007.0
 offset_top = 90.0
 offset_right = 1174.0
 offset_bottom = 130.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("ButtonStyle")
 text = "Play All"
 
-[node name="MinigameList" type="ItemList" parent="."]
+[node name="MinigameList" type="ItemList" parent="." unique_id=1500752149]
 layout_mode = 0
 offset_left = 105.0
 offset_top = 143.0
@@ -162,7 +161,7 @@ fixed_column_width = 200
 icon_mode = 0
 fixed_icon_size = Vector2i(128, 128)
 
-[node name="Status" type="Label" parent="."]
+[node name="Status" type="Label" parent="." unique_id=143995344]
 layout_mode = 0
 offset_left = 107.0
 offset_top = 610.0
@@ -172,7 +171,7 @@ theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
 theme_override_font_sizes/font_size = 13
 text = "Ready"
 
-[node name="Taskbar" type="Panel" parent="."]
+[node name="Taskbar" type="Panel" parent="." unique_id=1212264855]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -184,7 +183,7 @@ grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("WindowStyle")
 
-[node name="TaskbarTitle" type="Label" parent="Taskbar"]
+[node name="TaskbarTitle" type="Label" parent="Taskbar" unique_id=990405133]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 10.0

@@ -14,10 +14,11 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Skeleton Game"
+config/name="Minigame"
+config/description="A collaborative minigame project."
 run/main_scene="uid://bwqc1yd5512xs"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://c31ep7o6jf4nk"
 
 [autoload]
 
