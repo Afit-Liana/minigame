@@ -1,5 +1,5 @@
-# GDAC Minigame Project
-A game project where collections of minigames are linked together and increase in difficulty. GDAC members are encouraged to add their own minigames to this project.
+# Minigame
+A game project where collections of minigames are linked together and increase in difficulty. 
 
 ## Project Specifications
 * Godot Version: 4.7
